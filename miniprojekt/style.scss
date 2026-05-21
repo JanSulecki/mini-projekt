@@ -1,0 +1,408 @@
+// kolorki
+$cyan: #00d4ff;
+$magenta: #ff006e;
+$dark: #0a0e27;
+$darker: #05070f;
+$white: #e0e0e0;
+$gold: #ffd700;
+$purple: #8b00ff;
+// jakaś sraka
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cyan: #{$cyan};
+  --magenta: #{$magenta};
+  --dark: #{$dark};
+  --darker: #{$darker};
+  --white: #{$white};
+  --gold: #{$gold};
+}
+
+body {
+  font-family: "Orbitron", "Arial", sans-serif;
+  background: linear-gradient(to bottom, $darker, $dark);
+  color: $white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+// ale zajebiste tło mi wyszło
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 49px,
+      rgba($cyan, 0.05) 49px,
+      rgba($cyan, 0.05) 50px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 49px,
+      rgba($cyan, 0.05) 49px,
+      rgba($cyan, 0.05) 50px
+    );
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+// layout
+.container {
+  display: flex;
+  gap: 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+}
+
+// fotka Mentzena
+.android-image {
+  position: relative;
+  perspective: 1000px;
+
+  img {
+    width: 100%;
+    max-width: 500px;
+    border: 3px solid $cyan;
+    box-shadow:
+      0 0 20px $cyan,
+      0 0 40px rgba($cyan, 0.5),
+      inset 0 0 20px rgba($cyan, 0.2);
+    filter: contrast(1.1) brightness(1.05);
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+// Konferencja z Mentzenem
+.story-container {
+  background: rgba($dark, 0.9);
+  border: 2px solid $cyan;
+  border-radius: 2px;
+  padding: 40px;
+  box-shadow:
+    0 0 30px $cyan,
+    0 0 60px rgba($cyan, 0.3),
+    inset 0 0 30px rgba($cyan, 0.1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $cyan, transparent);
+    animation: scan 3s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// ======================== CHARACTER HEADER ========================
+.character-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba($cyan, 0.3);
+}
+
+.android-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.led {
+  width: 12px;
+  height: 12px;
+  background: $cyan;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px $cyan,
+    inset 0 0 5px rgba(255, 255, 255, 0.5);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 10px $cyan,
+      inset 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow:
+      0 0 20px $cyan,
+      inset 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.name {
+  font-size: 20px;
+  font-weight: bold;
+  color: $cyan;
+  text-shadow: 0 0 10px $cyan;
+  letter-spacing: 3px;
+  font-family: "Courier New", monospace;
+}
+
+// ======================== STORY TEXT ========================
+.story-text {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+  color: $white;
+  min-height: 140px;
+  padding: 20px;
+  background: rgba($cyan, 0.08);
+  border-left: 4px solid $magenta;
+  border-radius: 2px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  position: relative;
+
+  &::before {
+    content: "> ";
+    color: $cyan;
+    font-weight: bold;
+  }
+}
+
+// ======================== CHOICES CONTAINER ========================
+.choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+// ======================== CHOICE BUTTONS ========================
+.choice-btn {
+  padding: 14px 18px;
+  font-size: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba($cyan, 0.15) 0%,
+    rgba($magenta, 0.15) 100%
+  );
+  border: 2px solid $cyan;
+  color: $white;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.5px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: $magenta;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      rgba($cyan, 0.35) 0%,
+      rgba($magenta, 0.35) 100%
+    );
+    box-shadow:
+      0 0 15px $cyan,
+      inset 0 0 15px rgba($cyan, 0.2);
+    transform: translateX(8px);
+    border-color: $magenta;
+
+    &::before {
+      left: 100%;
+    }
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    transform: translateX(6px) scale(0.98);
+    box-shadow:
+      0 0 30px $magenta,
+      inset 0 0 15px rgba($magenta, 0.3);
+  }
+}
+
+// ======================== RESET BUTTON ========================
+.reset-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  background: linear-gradient(135deg, $gold 0%, $magenta 100%);
+  border: 2px solid $gold;
+  color: $darker;
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: "Orbitron", sans-serif;
+  box-shadow:
+    0 0 20px $gold,
+    0 0 40px rgba($gold, 0.4);
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow:
+      0 0 30px $gold,
+      0 0 60px rgba($gold, 0.6);
+    background: linear-gradient(135deg, $magenta 0%, $gold 100%);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ======================== STATS ========================
+.stats {
+  background: rgba($cyan, 0.08);
+  border: 1px solid $cyan;
+  border-radius: 2px;
+  padding: 18px;
+  margin-top: 30px;
+  font-size: 13px;
+  position: relative;
+}
+
+.stat-item {
+  margin-bottom: 12px;
+  color: $cyan;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.5px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    color: $gold;
+    text-shadow: 0 0 10px $gold;
+  }
+}
+
+.path-list {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 12px;
+  border-radius: 2px;
+  margin-top: 10px;
+  border-left: 3px solid $magenta;
+}
+
+.path-item {
+  margin-bottom: 6px;
+  padding-left: 10px;
+  color: $white;
+  font-size: 12px;
+  border-left: 2px solid $magenta;
+  padding-left: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ======================== RESPONSIVE ========================
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .android-image img {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-container {
+    padding: 25px;
+  }
+
+  .choice-btn {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .story-text {
+    font-size: 15px;
+    min-height: 100px;
+  }
+
+  .reset-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+}

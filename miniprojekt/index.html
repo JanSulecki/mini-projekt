@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detroit: Nowelka</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="background-grid"></div>
+
+    <div class="container">
+      <div class="android-image">
+        <img src="slawomirMentzen.jpg" alt="Android" />
+      </div>
+
+      <div class="story-container">
+        <div class="character-header">
+          <div class="android-indicator">
+            <span class="led"></span>
+            <span class="name">RK800</span>
+          </div>
+        </div>
+
+        <div class="story-text" id="storyText"></div>
+
+        <div class="choices-container" id="choicesContainer">
+          <button class="choice-btn" id="choiceA"></button>
+          <button class="choice-btn" id="choiceB"></button>
+          <button class="choice-btn" id="choiceC"></button>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <button class="reset-btn" id="resetBtn" style="display: none">
+          RESTART SYSTEM
+        </button>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
